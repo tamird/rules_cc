@@ -16,6 +16,7 @@ exports_files(
 
 exports_files(
     [
+        "args_utils.bzli",
         "collect.bzli",
         "legacy_converter.bzli",
         "nested_args.bzli",

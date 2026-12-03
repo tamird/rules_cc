@@ -1,0 +1,25 @@
+"""Grouping and validation of rule-based toolchain arguments."""
+
+load("//cc/toolchains:cc_toolchain_info.bzli", "ActionTypeInfo", "ArgsInfo", "EnvInfo", "NestedArgsInfo", "VariableInfo", "VariableType")
+
+type _EnvRequirement = struct[{"msg": str, "valid_types": Sequence[str], "valid_elements": Sequence[str]}]
+
+def get_args_by_action(args: Sequence[ArgsInfo]) -> dict[ActionTypeInfo, list[ArgsInfo]]: ...
+
+def validate_nested_args(
+        *,
+        nested_args: NestedArgsInfo,
+        variables: Mapping[str, VariableInfo],
+        actions: Collection[ActionTypeInfo],
+        label: Label,
+        fail: Callable[[str], object] = ...,
+) -> None: ...
+
+def validate_env_variables(
+        *,
+        env: EnvInfo,
+        variables: Mapping[str, VariableInfo],
+        actions: Collection[ActionTypeInfo],
+        used_format_vars: Collection[str],
+        fail: Callable[[str], object] = ...,
+) -> None: ...
