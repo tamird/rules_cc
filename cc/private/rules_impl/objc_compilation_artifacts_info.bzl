@@ -56,10 +56,12 @@ def _compilation_artifacts_init(
     # TODO(https://github.com/bazelbuild/rules_cc/pull/967): handle omitted sources and artifacts.
     if (
         non_arc_srcs or
-        [s for s in srcs if s.is_directory or  # ty: ignore[not-iterable]
-                            s.extension in COMPILABLE_OR_PRECOMPILED_SRC_EXTENSIONS]
+        [s for s in (srcs or ()) if s.is_directory or
+                                    s.extension in COMPILABLE_OR_PRECOMPILED_SRC_EXTENSIONS]
     ):
-        archive = intermediate_artifacts.archive()  # ty: ignore[missing-union-attribute]
+        if intermediate_artifacts == None:
+            fail("intermediate_artifacts is required to produce an archive")
+        archive = intermediate_artifacts.archive()
     else:
         archive = None
     return {

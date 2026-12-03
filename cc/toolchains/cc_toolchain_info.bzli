@@ -4,7 +4,6 @@ load("@bazel_skylib//rules/directory:providers.bzl", "DirectoryInfo")
 load("//cc:cc_toolchain_config_lib.bzli", "FlagGroupInfo")
 
 type TypeRequirement = struct[{"msg": str, "valid_types": list[str], "after_option_unwrap": bool}]
-type ActionArgs = struct[{"action": ActionTypeInfo, "args": Sequence[ArgsInfo], "files": depset[File]}]
 # TODO(https://github.com/bazelbuild/bazel/issues/31770): annotate the toolchain variable dictionaries
 # in Starlark once Bazel supports dictionaries with named, typed keys.
 type LeafVariableType = dict[{"name": Literal["unknown", "void", "string", "bool", "file", "directory"], "repr": str}]
@@ -128,14 +127,12 @@ def ArgsListInfo(
         label: Label,
         args: Sequence[ArgsInfo],
         files: depset[File],
-        by_action: Sequence[ActionArgs],
         allowlist_include_directories: depset[DirectoryInfo],
         allowlist_absolute_include_directories: depset[str],
 ) -> record[{
     "label": Label,
     "args": Sequence[ArgsInfo],
     "files": depset[File],
-    "by_action": Sequence[ActionArgs],
     "allowlist_include_directories": depset[DirectoryInfo],
     "allowlist_absolute_include_directories": depset[str],
 }]: ...
