@@ -48,7 +48,7 @@ def validate_nested_args(*, nested_args, variables, actions, label, fail = fail)
           Used for error messages.
         fail: The fail function. Use for testing only.
     """
-    stack = [(nested_args, {})]
+    stack = [(nested_args, {})]  # type: list[tuple[NestedArgsInfo, dict[str, VariableType]]]
 
     for _ in range(9999999):
         if not stack:
@@ -56,7 +56,7 @@ def validate_nested_args(*, nested_args, variables, actions, label, fail = fail)
         nested_args, overrides = stack.pop()
         if nested_args.iterate_over != None or nested_args.unwrap_options:
             # Make sure we don't keep using the same object.
-            overrides = dict(**overrides)
+            overrides = dict(overrides)
 
         if nested_args.iterate_over != None:
             type = get_type(
@@ -137,7 +137,7 @@ def validate_env_variables(*, env, variables, actions, used_format_vars, fail = 
     if not env.entries:
         return
 
-    env_requires_types = {}
+    env_requires_types = {}  # type: dict[str, _EnvRequirement]
     if env.requires_not_none:
         env_requires_types[env.requires_not_none] = struct(
             msg = "requires_not_none for env variables only works on optional void, string, file, or directory types",
