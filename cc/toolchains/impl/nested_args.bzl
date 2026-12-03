@@ -90,6 +90,7 @@ def _var(target):
 # TODO: Consider replacing this with a subrule in the future. However, maybe not
 # for a long time, since it'll break compatibility with all bazel versions < 7.
 def nested_args_provider_from_ctx(ctx, maybe_used_vars = []):
+    # type: [T: Target](ctx[object, _Attrs[T]], Sequence[str]) -> NestedArgsInfo
     """Gets the nested args provider from a rule that has NESTED_ARGS_ATTRS.
 
     Args:
@@ -118,21 +119,23 @@ def nested_args_provider_from_ctx(ctx, maybe_used_vars = []):
 
 def nested_args_provider(
         *,
-        label,
-        args = [],
-        nested = [],
-        format = {},
-        files = depset([]),
-        iterate_over = None,
-        requires_not_none = None,
-        requires_none = None,
-        requires_true = None,
-        requires_false = None,
-        requires_equal = None,
-        requires_equal_value = "",
-        maybe_used_vars = [],
-        make_variables = {},
+        label,  # type: Label
+        args = [],  # type: Sequence[str]
+        nested = [],  # type: Sequence[NestedArgsInfo]
+        format = {},  # type: Mapping[T, str]
+        files = depset([]),  # type: depset[File]
+        iterate_over = None,  # type: Target | None
+        requires_not_none = None,  # type: str | None
+        requires_none = None,  # type: str | None
+        requires_true = None,  # type: str | None
+        requires_false = None,  # type: str | None
+        requires_equal = None,  # type: str | None
+        requires_equal_value = "",  # type: str
+        maybe_used_vars = [],  # type: Sequence[str]
+        make_variables = {},  # type: Mapping[str, str]
+        # type: _Fail
         fail = fail):
+    # type: [T: Target](...) -> NestedArgsInfo
     """Creates a validated NestedArgsInfo.
 
     Does not validate types, as you can't know the type of a variable until

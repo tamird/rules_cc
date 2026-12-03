@@ -15,6 +15,7 @@
 """Base library for configuring the C++ toolchain."""
 
 def resolve_labels(repository_ctx, labels):
+    # type: [T: str | Label](repository_ctx, Collection[T]) -> dict[T, path]
     """Resolves a collection of labels to their paths.
 
     Deprecated: This function is no longer used by rules_cc and will be removed
@@ -135,6 +136,7 @@ def auto_configure_warning(msg):
     print("\n%sAuto-Configuration Warning:%s %s\n" % (yellow, no_color, msg))
 
 def get_env_var(repository_ctx, name, default = None, enable_warning = True):
+    # type: [T = Never](repository_ctx, str, T | None, bool) -> str | T
     """Find an environment variable in system path. Doesn't %-escape the value!
 
     Args:
@@ -155,6 +157,7 @@ def get_env_var(repository_ctx, name, default = None, enable_warning = True):
     return auto_configure_fail("'%s' environment variable is not set" % name)
 
 def which(repository_ctx, cmd, default = None):
+    # type: [T = Never](repository_ctx, str, T | None) -> str | T | None
     """A wrapper around repository_ctx.which() to provide a fallback value. Doesn't %-escape the value!
 
     Args:
@@ -168,6 +171,7 @@ def which(repository_ctx, cmd, default = None):
     return default if result == None else str(result)
 
 def which_cmd(repository_ctx, cmd, default = None):
+    # type: [T = Never](repository_ctx, str, T | None) -> str | T
     """Find cmd in PATH using repository_ctx.which() and fail if cannot find it. Doesn't %-escape the cmd!
 
     Args:
@@ -187,11 +191,13 @@ def which_cmd(repository_ctx, cmd, default = None):
     return auto_configure_fail("Cannot find %s in PATH, please make sure %s is installed and add its directory in PATH.\nPATH=%s" % (cmd, cmd, path))
 
 def execute(
-        repository_ctx,
-        command,
-        environment = None,
-        expect_failure = False,
+        repository_ctx,  # type: Intersection[repository_ctx, _Executable[K, V]]
+        command,  # type: Sequence[str | Label | path]
+        environment = None,  # type: _Environment[K, V] | None
+        expect_failure = False,  # type: bool
+        # type: bool
         expect_empty_output = False):
+    # type: [K: str = str, V = str](...) -> str
     """Execute a command, return stdout if succeed and throw an error if it fails. Doesn't %-escape the result!
 
     Args:

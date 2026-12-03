@@ -15,9 +15,11 @@
 """PostMark is not implemented in Bazel."""
 
 def _get_postmark_attrs():
+    # type: [K, V]() -> dict[K, V]
     return {}
 
 def _postmark_initializer(**kwargs):
+    # type: [T](**T) -> dict[str, T]
     return kwargs
 
 get_postmark_attrs = _get_postmark_attrs

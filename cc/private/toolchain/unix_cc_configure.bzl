@@ -29,6 +29,7 @@ load(
 )
 
 def _uniq(iterable):
+    # type: [T: Hashable](Collection[T]) -> list[T]
     """Remove duplicates from a list."""
 
     return {element: None for element in iterable}.keys()
@@ -114,6 +115,7 @@ def _get_target_libc(repository_ctx, cc, darwin, compile_opts):
     return "unknown"
 
 def _find_tool(repository_ctx, tool, overridden_tools):
+    # type: [T](repository_ctx, str, Mapping[str, T]) -> str | T | None
     """Find a tool for repository, taking overridden tools into account."""
     if tool in overridden_tools:
         return overridden_tools[tool]
@@ -372,7 +374,14 @@ def _get_compiler_name(repository_ctx, cc):
         return "gcc"
     return "compiler"
 
-def _find_generic(repository_ctx, name, env_name, overridden_tools, on_missing = auto_configure_fail):
+def _find_generic(
+        repository_ctx,  # type: repository_ctx
+        name,  # type: str
+        env_name,  # type: str
+        overridden_tools,  # type: Mapping[str, Override]
+        # type: Callable[[str], Missing]
+        on_missing = auto_configure_fail):
+    # type: [Override, Missing = Never](...) -> Override | Missing | str | path
     """Return the tool without %-escaping it, or call on_missing with the lookup error."""
 
     if name in overridden_tools:

@@ -1,11 +1,6 @@
 """Contracts for discovering and configuring a local Unix C++ toolchain."""
 
-# TODO(https://github.com/bazelbuild/starlark/pull/362): Move the helpers into source when its function syntax can bind T.
-# For example, _uniq returns the same item type that its caller supplies.
-
 type _Executable = str | Label | path
-
-def _uniq[T: Hashable](iterable: Collection[T]) -> list[T]: ...
 
 def _prepare_include_path(repo_ctx: repository_ctx, path: _Executable) -> str: ...
 
@@ -15,12 +10,6 @@ def _get_target_libc(
     darwin: bool,
     compile_opts: list[str],
 ) -> str: ...
-
-def _find_tool[T](
-    repository_ctx: repository_ctx,
-    tool: str,
-    overridden_tools: Mapping[str, T],
-) -> str | T | None: ...
 
 def _get_cxx_include_directories(
     repository_ctx: repository_ctx,
@@ -77,11 +66,3 @@ def _is_clang(repository_ctx: repository_ctx, cc: _Executable) -> bool: ...
 def _is_gcc(repository_ctx: repository_ctx, cc: _Executable) -> bool: ...
 
 def _get_compiler_name(repository_ctx: repository_ctx, cc: _Executable) -> str: ...
-
-def _find_generic[Override, Missing = Never](
-    repository_ctx: repository_ctx,
-    name: str,
-    env_name: str,
-    overridden_tools: Mapping[str, Override],
-    on_missing: Callable[[str], Missing] = ...,
-) -> Override | Missing | str | path: ...
