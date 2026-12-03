@@ -74,6 +74,7 @@ The tool may be a `cc_tool` or other executable rule.
 )
 
 def cc_tool_map(name, tools, **kwargs):
+    # type: [K: str | Label](str, Mapping[K, str | Label], **Unpack[CommonRuleAttrs]) -> None
     """A toolchain configuration rule that maps toolchain actions to tools.
 
     A `cc_tool_map` aggregates all the tools that may be used for a given toolchain
