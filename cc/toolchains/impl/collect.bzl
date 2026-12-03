@@ -28,6 +28,7 @@ visibility([
 ])
 
 def collect_provider(targets, provider):
+    # type: [P](Sequence[Target], Provider[P]) -> list[P]
     """Collects providers from a label list.
 
     Args:
@@ -50,6 +51,7 @@ def collect_defaultinfo(targets):
     return collect_provider(targets, DefaultInfo)
 
 def _make_collector(field):
+    # type: [T](Callable[[Target], depset[T]]) -> _Collector[T]
     def collector(targets, direct = [], transitive = []):
         # type: (Sequence[Target], Sequence[T], list[depset[T]]) -> depset[T]
         # TODO(https://github.com/bazelbuild/bazel/issues/32021): make this an

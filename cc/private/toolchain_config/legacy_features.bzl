@@ -1410,6 +1410,7 @@ def get_legacy_action_configs(
     return result
 
 def _platform_specific_value(platform, *, linux, mac):
+    # type: [L, M](str, L, M) -> L | M
     if platform == "linux":
         return linux
     if platform == "mac":

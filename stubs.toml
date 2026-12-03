@@ -1,7 +1,6 @@
 format-version = 1
 
 [files]
-"cc/cc_postmark_initializers.bzl" = "cc/cc_postmark_initializers.bzli"
 "cc/cc_toolchain_config_lib.bzl" = "cc/cc_toolchain_config_lib.bzli"
 "cc/private/objc_info.bzl" = "cc/private/objc_info.bzli"
 "cc/private/rules_impl/objc_compilation_artifacts_info.bzl" = "cc/private/rules_impl/objc_compilation_artifacts_info.bzli"
