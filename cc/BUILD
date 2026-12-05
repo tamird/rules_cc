@@ -420,6 +420,7 @@ bzl_library(
 bzl_library(
     name = "use_cc_toolchain",
     srcs = ["use_cc_toolchain.bzl"],
+    deps = ["//cc/private:toolchain_types"],
 )
 
 filegroup(

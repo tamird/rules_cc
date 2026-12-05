@@ -926,6 +926,7 @@ def _impl(ctx):
         )
         set_install_name_feature = feature(
             name = "set_soname",
+            enabled = True,
             flag_sets = [
                 flag_set(
                     actions = [
@@ -935,7 +936,10 @@ def _impl(ctx):
                     flag_groups = [
                         flag_group(
                             flags = [
-                                "-Wl,-soname,%{runtime_solib_name}",
+                                "-Xlinker",
+                                "-soname",
+                                "-Xlinker",
+                                "%{runtime_solib_name}",
                             ],
                             expand_if_available = "runtime_solib_name",
                         ),
@@ -980,7 +984,10 @@ def _impl(ctx):
                     flag_groups = [
                         flag_group(
                             flags = [
-                                "-Wl,-install_name,@rpath/%{runtime_solib_name}",
+                                "-Xlinker",
+                                "-install_name",
+                                "-Xlinker",
+                                "@rpath/%{runtime_solib_name}",
                             ],
                             expand_if_available = "runtime_solib_name",
                         ),

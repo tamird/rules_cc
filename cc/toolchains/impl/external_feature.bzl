@@ -36,7 +36,6 @@ def _cc_external_feature_impl(ctx):
             label = ctx.label,
             args = (),
             files = depset([]),
-            by_action = (),
             allowlist_include_directories = depset(),
             allowlist_absolute_include_directories = depset(),
         ),
@@ -62,6 +61,7 @@ def _cc_external_feature_impl(ctx):
 
 cc_external_feature = rule(
     implementation = _cc_external_feature_impl,
+    cfg = config.none() if hasattr(config, "none") else None,
     attrs = {
         "feature_name": attr.string(
             mandatory = True,

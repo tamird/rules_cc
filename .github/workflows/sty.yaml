@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: tamird/sty@14d05b98238e2c0bf7773c81bbeb209861a7145b
+      - uses: tamird/sty@383a1b4330ac85ae1161dc7f5b29e9773194895f
         with:
           audit-loads: true
           bazel-version: '9.3.0'
